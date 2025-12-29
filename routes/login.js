@@ -7,12 +7,12 @@ loginRoute.post('/', async (req, res) => {
   try {
     const body = req.body;
     if (body.username && body.password) {
-      const { data } = await supabase
+      const { data: users } = await supabase
         .from('users')
         .select('username')
         .eq('username', body.username)
         .eq('password', body.password);
-      data.length > 0
+      users.length > 0
         ? res.send('Login successful')
         : res.send('Wrong username or password');
     } else {
